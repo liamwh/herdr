@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- The session navigator can now open with the search box focused via `ui.navigator_search_focused`, so a query can be typed immediately after `prefix+g`. (#3431, thanks @liamwh)
 - Custom themes can now define separate light and dark color overrides when automatic theme switching is enabled. (#837, thanks @aneym)
 
 ### Fixed
