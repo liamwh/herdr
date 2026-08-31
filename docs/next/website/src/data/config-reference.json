@@ -947,6 +947,12 @@
           "description": "Ask for a workspace name before interactive TUI creation."
         },
         {
+          "key": "ui.navigator_search_focused",
+          "type": "boolean",
+          "default": "false",
+          "description": "Focus the search box when the session navigator opens."
+        },
+        {
           "key": "ui.pane_borders",
           "type": "boolean",
           "default": "true",

@@ -877,6 +877,8 @@ pub struct UiConfig {
     pub prompt_new_tab_name: bool,
     /// Ask for a workspace name before interactive creation. Default: false.
     pub prompt_new_workspace_name: bool,
+    /// Focus the search box when the session navigator opens. Default: false.
+    pub navigator_search_focused: bool,
     /// Draw borders around split panes. Default: true.
     pub pane_borders: bool,
     /// Draw borders along the outside edge of the pane area. Default: true.
@@ -1116,6 +1118,7 @@ impl Default for UiConfig {
             confirm_close: true,
             prompt_new_tab_name: true,
             prompt_new_workspace_name: false,
+            navigator_search_focused: false,
             pane_borders: true,
             pane_outer_borders: true,
             pane_scrollbars: true,

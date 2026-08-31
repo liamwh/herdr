@@ -664,6 +664,7 @@ impl App {
             confirm_close: config.ui.confirm_close,
             prompt_new_tab_name: config.ui.prompt_new_tab_name,
             prompt_new_workspace_name: config.ui.prompt_new_workspace_name,
+            navigator_search_focused: config.ui.navigator_search_focused,
             pane_borders: config.ui.pane_borders,
             pane_outer_borders: config.ui.pane_outer_borders,
             pane_scrollbars: config.ui.pane_scrollbars,
@@ -1510,6 +1511,7 @@ impl App {
                 self.state.confirm_close = config.ui.confirm_close;
                 self.state.prompt_new_tab_name = config.ui.prompt_new_tab_name;
                 self.state.prompt_new_workspace_name = config.ui.prompt_new_workspace_name;
+                self.state.navigator_search_focused = config.ui.navigator_search_focused;
                 self.state.pane_borders = config.ui.pane_borders;
                 self.state.pane_outer_borders = config.ui.pane_outer_borders;
                 self.state.pane_scrollbars = config.ui.pane_scrollbars;
@@ -3314,6 +3316,34 @@ mod tests {
             app.state.sidebar_collapsed_mode,
             crate::config::SidebarCollapsedModeConfig::Hidden
         );
+
+        std::env::remove_var(crate::config::CONFIG_PATH_ENV_VAR);
+        let _ = std::fs::remove_dir_all(path.parent().unwrap());
+    }
+
+    #[test]
+    fn open_navigator_does_not_focus_search_by_default() {
+        let _guard = config_env_lock().lock().unwrap();
+
+        let mut app = test_app();
+        app.state.open_navigator();
+        assert!(!app.state.navigator.search_focused);
+    }
+
+    #[test]
+    fn open_navigator_focuses_search_when_configured() {
+        let _guard = config_env_lock().lock().unwrap();
+        let path = temp_config_path("open-navigator-search-focused");
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::env::set_var(crate::config::CONFIG_PATH_ENV_VAR, &path);
+
+        let mut app = test_app();
+        std::fs::write(&path, "[ui]\nnavigator_search_focused = true\n").unwrap();
+        let report = app.reload_config();
+        assert_eq!(report.status, crate::config::ConfigReloadStatus::Applied);
+
+        app.state.open_navigator();
+        assert!(app.state.navigator.search_focused);
 
         std::env::remove_var(crate::config::CONFIG_PATH_ENV_VAR);
         let _ = std::fs::remove_dir_all(path.parent().unwrap());

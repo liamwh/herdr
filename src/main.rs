@@ -327,6 +327,10 @@ const DEFAULT_CONFIG: &str = r##"# herdr configuration
 # Ask for a workspace name before interactive creation.
 # prompt_new_workspace_name = false
 
+# Focus the search box when the session navigator opens.
+# Set true to type a query immediately after prefix+g.
+# navigator_search_focused = false
+
 # Draw borders around split panes.
 # pane_borders = true
 
